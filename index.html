@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Controlled Smart Car</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🚗 Face Controlled Smart Car</h1>
+    <p>Hands-Free 2WD Robot Car Control System</p>
+</header>
+
+<main class="container">
+
+    <section class="card">
+        <h2>📡 NodeMCU Connection</h2>
+
+        <label for="espIP">NodeMCU IP Address</label>
+
+        <div class="ip-box">
+            <input
+                type="text"
+                id="espIP"
+                value="10.246.50.215"
+                placeholder="10.246.50.215"
+            >
+            <button id="connectBtn">Connect</button>
+        </div>
+
+        <p id="ipStatus">Enter NodeMCU IP and connect</p>
+
+        <p>Connection:
+            <strong id="connectionStatus">Disconnected</strong>
+        </p>
+    </section>
+
+    <section class="card">
+        <h2>📷 Face Detection Camera</h2>
+
+        <div class="video-container">
+            <video id="webcam" autoplay muted playsinline></video>
+            <div id="cameraStatus">Camera not started</div>
+        </div>
+
+        <button id="startCamera" class="primary">
+            Start Face Detection
+        </button>
+
+        <div class="info">
+            <p>Face Direction:
+                <strong id="faceDirection">CENTER</strong>
+            </p>
+
+            <p>Face Status:
+                <strong id="faceStatus">Waiting</strong>
+            </p>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🎮 Car Controls</h2>
+
+        <div class="info">
+            <p>Movement:
+                <strong id="movementStatus">STOPPED</strong>
+            </p>
+        </div>
+
+        <div class="controls">
+            <button id="forward" class="control-btn">
+                ⬆ FORWARD
+            </button>
+
+            <button id="backward" class="control-btn">
+                ⬇ BACKWARD
+            </button>
+
+            <button id="emergency" class="emergency-btn">
+                🛑 EMERGENCY STOP
+            </button>
+        </div>
+
+        <div class="instructions">
+            <h3>Control Instructions</h3>
+            <p>Hold F or Forward button - Move forward</p>
+            <p>Hold B or Backward button - Move backward</p>
+            <p>Press E - Emergency stop</p>
+            <p>Face left - Turn left</p>
+            <p>Face right - Turn right</p>
+            <p>Face center - Straight</p>
+            <p>Release movement button - Stop</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>2WD Smart Car | NodeMCU ESP8266 | L293D Motor Driver</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
